@@ -1,6 +1,6 @@
 <?php
 
-require_once  'connection.php';
+require_once __DIR__ . '/connection.php';
 
 function insertForumpost($username, $message) {
     $sql = "insert into forum (username, message) values (:username, :msg)";
@@ -51,7 +51,7 @@ function login($username, $password) {
 }
     function getUserInfo($username) {
     global $GymnasieArbete;
-    $sql = "SELECT * FROM user WHERE username = :username";
+    $sql = "SELECT * FROM Användare WHERE AnvändareSmekNamn = :username";
     $stmt = $GymnasieArbete->prepare($sql);
     $stmt->bindValue(':username', $username);
     $stmt->execute();
@@ -60,7 +60,7 @@ function login($username, $password) {
 
 function addUser($felt) {
             global $GymnasieArbete;
-    $sql = "INSERT INTO user(username, name, email, password) VALUES (:username, :name, :email, :password)";
+    $sql = "INSERT INTO Användare(AnvändareSmekNamn, Namn, Email, LösenordHash) VALUES (:username, :name, :email, :password)";
     $stmt = $GymnasieArbete->prepare($sql);
 
     $stmt->bindValue(':username', $felt['username']);
@@ -78,7 +78,7 @@ function addUser($felt) {
     }
     function updateUser($username, $name, $email, $password) {
     global $GymnasieArbete;
-    $sql = "UPDATE user SET name = :name, email = :email, password = :password WHERE username = :username";
+    $sql = "UPDATE Användare SET Namn = :name, Email = :email, LösenordHash = :password WHERE AnvändareSmekNamn = :username";
     $stmt = $GymnasieArbete->prepare($sql);
     $stmt->bindValue(':username', $username);
     $stmt->bindValue(':name', $name);

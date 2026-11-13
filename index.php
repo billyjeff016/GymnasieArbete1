@@ -3,6 +3,9 @@
 //require_once 'assets/getdata.php';
 session_start();
 print_r($_SESSION);
+$isLoggedIn = false;
+
+
 ?>
 
 <!DOCTYPE html>
@@ -13,6 +16,7 @@ print_r($_SESSION);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css" />
+    <script src="javascript.js"></script>
     <title>Document</title>
 </head>
 
@@ -37,6 +41,7 @@ print_r($_SESSION);
         </li>
     </ul>
 </nav>
+ 
 <section class="border">
 <section class="box"></section>
 
