@@ -1,10 +1,13 @@
 <?php
-//require_once 'assets/validate.php';
-//require_once 'assets/getdata.php';
+require_once 'assets/validate.php';
+require_once 'assets/functions.php';
 session_start();
 print_r($_SESSION);
-$isLoggedIn = false;
+ if ($isLoggedIn=true) {
+    
 
+    exit();
+ }
 
 ?>
 
@@ -36,7 +39,7 @@ $isLoggedIn = false;
                  <a href="searchsite.php"><button class="search-button"></button></a>
             </div>
         </li>
-        <li>
+        <li class="login-button">
             <a href="login.php"><button>Login</button></a>
         </li>
     </ul>

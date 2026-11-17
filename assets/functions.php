@@ -41,13 +41,13 @@ function searchMessages($search) {
 
 function login($username, $password) {
     global $GymnasieArbete;
-    $sql = "SELECT password FROM user WHERE username = :username";
+    $sql = "SELECT LösenordHash FROM Användare WHERE AnvändareSmekNamn = :username";
     $stmt = $GymnasieArbete->prepare($sql);
     $stmt->bindValue(':username', $username);
     $stmt->execute();
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    return $user && password_verify($password, $user['password']);
+    return $user && password_verify($password, $user['LösenordHash']);
 }
     function getUserInfo($username) {
     global $GymnasieArbete;
