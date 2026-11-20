@@ -1,3 +1,8 @@
+<?php
+require_once 'assets/validate.php';
+require_once 'assets/functions.php';
+?>xu f
+
 <!DOCTYPE html>
 <html lang="en">
     

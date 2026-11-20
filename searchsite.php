@@ -1,3 +1,7 @@
+<?php
+require_once 'assets/validate.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,9 +28,17 @@
                 <a href="searchsite.php" class="search-button" aria-label="Search"></a>
             </div>
         </li>
-        <li>
+        <?php
+        if (isset($_SESSION['username'])) {
+            echo '<li class="logout-button">
+            <a href="logout.php"><button>Logout</button></a>
+        </li>';
+        } else {
+            echo '<li class="login-button">
             <a href="login.php"><button>Login</button></a>
-        </li>
+        </li>';
+        }
+        ?>
     </ul>
 </nav>
 <section class="border">

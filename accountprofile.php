@@ -22,7 +22,7 @@
             </div>
         </li>
         <li>
-            <a href="login.php"><button>Login</button></a>
+            <a href="logout.php"><button>Login</button></a>
         </li>
     </ul>
 </nav>

@@ -1,13 +1,9 @@
 <?php
-require_once 'assets/validate.php';
+//require_once 'assets/validate.php';
 require_once 'assets/functions.php';
 session_start();
 print_r($_SESSION);
- if ($isLoggedIn=true) {
-    
 
-    exit();
- }
 
 ?>
 
@@ -39,9 +35,17 @@ print_r($_SESSION);
                  <a href="searchsite.php"><button class="search-button"></button></a>
             </div>
         </li>
-        <li class="login-button">
+        <?php
+        if (isset($_SESSION['username'])) {
+            echo '<li class="logout-button">
+            <a href="logout.php"><button>Logout</button></a>
+        </li>';
+        } else {
+            echo '<li class="login-button">
             <a href="login.php"><button>Login</button></a>
-        </li>
+        </li>';
+        }
+        ?>
     </ul>
 </nav>
  
