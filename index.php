@@ -48,11 +48,11 @@ print_r($_SESSION);
         ?>
     </ul>
 </nav>
- 
-<section class="border">
-<section class="box"></section>
+ <section class="border">
+    <section class="box"></section>
+    </section>
+<a href="läggTillSpel.php"><button>Lägg till spel</button></a>
 
-</section>
 </body>
 
 </html>
